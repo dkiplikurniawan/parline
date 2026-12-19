@@ -1,0 +1,33 @@
+# ParLine backend: pinned, tested on Python 3.15.
+# Data layer
+duckdb==2.0.1
+numpy==2.5.5
+pandas==3.1.2
+
+# Forecasting
+scipy==1.18.1
+statsmodels==0.15.0
+# LightGBM needs the OpenMP runtime: macOS `brew install libomp`,
+# Debian/Ubuntu `apt-get install libgomp1`. forecasting.py stops with this guidance if it is missing.
+lightgbm==4.7.0
+# Transitive (statsmodels -> formulaic). Pinned so pip never resolves a pre-release.
+wrapt==2.5.2
+
+# API
+fastapi==0.168.2
+starlette==1.10.0
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+PyJWT==2.15.1
+
+# Dashboard
+streamlit==1.68.0
+plotly==7.2.0
+
+# Quality
+pytest==9.2.0
+ruff==0.17.8
+# HTTP client behind FastAPI's TestClient (Starlette deprecates plain httpx for it).
+httpx2==2.18.1

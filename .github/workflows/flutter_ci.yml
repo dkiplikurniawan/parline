@@ -1,0 +1,53 @@
+name: flutter-ci
+
+on:
+  push:
+    paths:
+      - "mobile/**"
+      - ".github/workflows/flutter_ci.yml"
+  pull_request:
+    paths:
+      - "mobile/**"
+      - ".github/workflows/flutter_ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flutter-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.47.8"
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      # Generated sources are committed; regenerating them must not change the tree.
+      - name: Generate Drift code and localizations
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          flutter gen-l10n
+          git diff --exit-code -- lib
+
+      - name: Format
+        run: dart format --set-exit-if-changed lib test
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Tests
+        run: flutter test

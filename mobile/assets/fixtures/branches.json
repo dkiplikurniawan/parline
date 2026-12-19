@@ -1,0 +1,100 @@
+{
+  "as_of": "2026-12-01",
+  "items": [
+    {
+      "branch_id": "BR01",
+      "name": "Central Plaza",
+      "store_format": "office",
+      "city_label": "Fictional City · Central District",
+      "exceptions": {
+        "critical": 19,
+        "low": 7,
+        "overstock": 1,
+        "expiring_soon_skus": 12
+      },
+      "risk": {
+        "stockout_risk_idr": 3261224,
+        "expiry_risk_idr": 8082,
+        "primary_risk": "stockout"
+      },
+      "open_po_drafts": 0,
+      "last_count_at": null
+    },
+    {
+      "branch_id": "BR03",
+      "name": "Station Hub",
+      "store_format": "transit",
+      "city_label": "Fictional City · North Station",
+      "exceptions": {
+        "critical": 18,
+        "low": 2,
+        "overstock": 4,
+        "expiring_soon_skus": 12
+      },
+      "risk": {
+        "stockout_risk_idr": 2732630,
+        "expiry_risk_idr": 50786,
+        "primary_risk": "stockout"
+      },
+      "open_po_drafts": 0,
+      "last_count_at": null
+    },
+    {
+      "branch_id": "BR02",
+      "name": "Campus Corner",
+      "store_format": "campus",
+      "city_label": "Fictional City · University Quarter",
+      "exceptions": {
+        "critical": 16,
+        "low": 5,
+        "overstock": 5,
+        "expiring_soon_skus": 15
+      },
+      "risk": {
+        "stockout_risk_idr": 1891222,
+        "expiry_risk_idr": 56381,
+        "primary_risk": "stockout"
+      },
+      "open_po_drafts": 0,
+      "last_count_at": null
+    },
+    {
+      "branch_id": "BR04",
+      "name": "Riverside Mall",
+      "store_format": "mall",
+      "city_label": "Fictional City · Riverside",
+      "exceptions": {
+        "critical": 14,
+        "low": 11,
+        "overstock": 4,
+        "expiring_soon_skus": 13
+      },
+      "risk": {
+        "stockout_risk_idr": 1513409,
+        "expiry_risk_idr": 95083,
+        "primary_risk": "stockout"
+      },
+      "open_po_drafts": 0,
+      "last_count_at": null
+    },
+    {
+      "branch_id": "BR05",
+      "name": "Hillside Residence",
+      "store_format": "residential",
+      "city_label": "Fictional City · Hillside",
+      "exceptions": {
+        "critical": 11,
+        "low": 13,
+        "overstock": 4,
+        "expiring_soon_skus": 19
+      },
+      "risk": {
+        "stockout_risk_idr": 1125859,
+        "expiry_risk_idr": 207320,
+        "primary_risk": "stockout"
+      },
+      "open_po_drafts": 0,
+      "last_count_at": null
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+# ParLine local stack. All data is deterministic SIMULATED data for a fictional chain.
+#
+#   docker compose up --build
+#
+# 1. `seed` builds the DuckDB file and runs forecasting once (skipped when already current).
+# 2. `api` serves FastAPI on http://localhost:8000 (OpenAPI UI at /docs).
+# 3. `dashboard` serves Streamlit on http://localhost:8501.
+# The DuckDB file and artifacts live in the `parline-data` volume.
+name: parline
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  image: parline-backend:local
+  env_file:
+    - path: backend/.env
+      required: false
+  environment:
+    PARLINE_DB_PATH: /data/parline.duckdb
+    PARLINE_ARTIFACTS_DIR: /data/artifacts
+  volumes:
+    - parline-data:/data
+
+services:
+  seed:
+    <<: *backend
+    command:
+      - sh
+      - -c
+      - python -m data.data_pipeline --if-missing && python -m data.forecasting --if-missing
+    restart: "no"
+
+  api:
+    <<: *backend
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=4)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  dashboard:
+    <<: *backend
+    working_dir: /srv/parline
+    command:
+      - streamlit
+      - run
+      - dashboard/app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+    ports:
+      - "8501:8501"
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  parline-data:

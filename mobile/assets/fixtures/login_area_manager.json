@@ -1,0 +1,14 @@
+{
+  "access_token": "demo-mock-token-manager",
+  "token_type": "bearer",
+  "expires_in": 28800,
+  "user": {
+    "user_id": 6,
+    "username": "manager.area1",
+    "display_name": "Demo Area Manager",
+    "role": "area_manager",
+    "branch_id": null,
+    "area_code": "AREA-1",
+    "is_demo": true
+  }
+}

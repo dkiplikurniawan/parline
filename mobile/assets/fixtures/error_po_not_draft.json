@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "PO_NOT_DRAFT",
+    "message": "This purchase order has already been decided.",
+    "details": [],
+    "request_id": "fixture-request-0001"
+  }
+}

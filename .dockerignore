@@ -1,0 +1,17 @@
+# Keep the build context small and free of local state.
+.git
+.github
+.venv
+venv
+mobile
+docs
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/*.duckdb
+**/*.duckdb.wal
+**/.env
+**/.env.*
+!backend/.env.example
+.DS_Store

@@ -1,0 +1,14 @@
+{
+  "access_token": "demo-mock-token-staff",
+  "token_type": "bearer",
+  "expires_in": 28800,
+  "user": {
+    "user_id": 1,
+    "username": "staff.central",
+    "display_name": "Demo Staff · Central Plaza",
+    "role": "branch_staff",
+    "branch_id": "BR01",
+    "area_code": "AREA-1",
+    "is_demo": true
+  }
+}

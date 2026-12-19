@@ -1,0 +1,3395 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ParLine API",
+    "description": "Offline-first inventory and calibrated restock API for **ParLine**, a portfolio\nproject. **All data is deterministic simulated data for a fictional retail chain**; no\nendpoint serves real stores, customers or revenue. Demo accounts are flagged `is_demo`.\n",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Liveness and readiness (unauthenticated)",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Exchange demo credentials for a JWT",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED or INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "VALIDATION_ERROR or a business-rule error code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "The account behind the bearer token (used to restore a session)",
+        "operationId": "me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED or INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/branches": {
+      "get": {
+        "tags": [
+          "branches"
+        ],
+        "summary": "Branches the caller can see, most urgent first",
+        "operationId": "list_branches_api_v1_branches_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BranchListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED or INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "SERVICE_UNAVAILABLE or FORECASTS_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/branches/{branch_id}/inventory": {
+      "get": {
+        "tags": [
+          "branches"
+        ],
+        "summary": "Inventory of one branch with server-computed status",
+        "operationId": "branch_inventory_api_v1_branches__branch_id__inventory_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "branch_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Branch Id"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "barcode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{13}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Barcode"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "critical",
+                      "low",
+                      "overstock",
+                      "healthy"
+                    ],
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "bakery",
+                    "ready_meals",
+                    "chilled_dairy",
+                    "beverages",
+                    "snacks",
+                    "pantry",
+                    "household"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "perishable",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Perishable"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "urgency",
+                "name",
+                "days_of_cover"
+              ],
+              "type": "string",
+              "default": "urgency",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED or INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN_ROLE or BRANCH_ACCESS_DENIED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "VALIDATION_ERROR or a business-rule error code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "SERVICE_UNAVAILABLE or FORECASTS_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock-counts/batch": {
+      "post": {
+        "tags": [
+          "stock-counts"
+        ],
+        "summary": "Apply a batch of offline stock counts (per-event accepted / duplicate / conflict)",
+        "operationId": "upload_batch_api_v1_stock_counts_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockCountBatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockCountBatchResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED or INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN_ROLE or BRANCH_ACCESS_DENIED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "VALIDATION_ERROR or a business-rule error code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "SERVICE_UNAVAILABLE or FORECASTS_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/forecasts/recommendations": {
+      "get": {
+        "tags": [
+          "forecasts"
+        ],
+        "summary": "Calibrated demand quantiles, order quantities and explanations for a branch",
+        "operationId": "get_recommendations_api_v1_forecasts_recommendations_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "branch_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16,
+              "title": "Branch Id"
+            }
+          },
+          {
+            "name": "horizon_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 14,
+              "minimum": 1,
+              "default": 7,
+              "title": "Horizon Days"
+            }
+          },
+          {
+            "name": "service_level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "enum": [
+                0.8,
+                0.85,
+                0.9,
+                0.95
+              ],
+              "default": 0.9,
+              "title": "Service Level"
+            }
+          },
+          {
+            "name": "sku_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sku Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "critical",
+                      "low",
+                      "overstock",
+                      "healthy"
+                    ],
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "include_daily",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Daily"
+            }
+          },
+          {
+            "name": "include_history",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include History"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED or INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN_ROLE or BRANCH_ACCESS_DENIED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "VALIDATION_ERROR or a business-rule error code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "SERVICE_UNAVAILABLE or FORECASTS_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/purchase-orders": {
+      "post": {
+        "tags": [
+          "purchase-orders"
+        ],
+        "summary": "Create a draft PO from the current recommendations (area manager)",
+        "operationId": "create_purchase_order_api_v1_purchase_orders_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PurchaseOrderCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrderDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED or INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN_ROLE or BRANCH_ACCESS_DENIED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "PO_NOT_DRAFT or DRAFT_ALREADY_EXISTS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "VALIDATION_ERROR or a business-rule error code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "SERVICE_UNAVAILABLE or FORECASTS_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "purchase-orders"
+        ],
+        "summary": "List purchase orders (staff see their own branch, read-only)",
+        "operationId": "list_purchase_orders_api_v1_purchase_orders_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "branch_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Branch Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "draft",
+                    "approved",
+                    "rejected"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrderPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED or INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN_ROLE or BRANCH_ACCESS_DENIED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "VALIDATION_ERROR or a business-rule error code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/purchase-orders/{po_id}": {
+      "get": {
+        "tags": [
+          "purchase-orders"
+        ],
+        "summary": "One purchase order with its items and explainability snapshot",
+        "operationId": "get_purchase_order_api_v1_purchase_orders__po_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "po_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Po Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrderDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED or INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN_ROLE or BRANCH_ACCESS_DENIED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "VALIDATION_ERROR or a business-rule error code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/purchase-orders/{po_id}/decision": {
+      "post": {
+        "tags": [
+          "purchase-orders"
+        ],
+        "summary": "Approve, modify (with reason) or reject a draft PO (area manager)",
+        "operationId": "decide_purchase_order_api_v1_purchase_orders__po_id__decision_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "po_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Po Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrderDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED or INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN_ROLE or BRANCH_ACCESS_DENIED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "PO_NOT_DRAFT or DRAFT_ALREADY_EXISTS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "VALIDATION_ERROR or a business-rule error code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/kpis": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Operational KPIs (live SQL) and backtest accuracy (metrics.json); simulated data",
+        "operationId": "get_kpis_api_v1_analytics_kpis_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "branch_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Branch Id"
+            }
+          },
+          {
+            "name": "window_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 90,
+              "minimum": 7,
+              "default": 28,
+              "title": "Window Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KpiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED or INVALID_CREDENTIALS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN_ROLE or BRANCH_ACCESS_DENIED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "VALIDATION_ERROR or a business-rule error code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BacktestSummary": {
+        "properties": {
+          "coverage_p90_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coverage P90 Pct"
+          },
+          "wape_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wape Pct"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "coverage_p90_pct",
+          "wape_pct",
+          "source"
+        ],
+        "title": "BacktestSummary"
+      },
+      "BatchSummary": {
+        "properties": {
+          "accepted": {
+            "type": "integer",
+            "title": "Accepted"
+          },
+          "duplicate": {
+            "type": "integer",
+            "title": "Duplicate"
+          },
+          "conflict": {
+            "type": "integer",
+            "title": "Conflict"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accepted",
+          "duplicate",
+          "conflict"
+        ],
+        "title": "BatchSummary"
+      },
+      "BranchExceptions": {
+        "properties": {
+          "critical": {
+            "type": "integer",
+            "title": "Critical"
+          },
+          "low": {
+            "type": "integer",
+            "title": "Low"
+          },
+          "overstock": {
+            "type": "integer",
+            "title": "Overstock"
+          },
+          "expiring_soon_skus": {
+            "type": "integer",
+            "title": "Expiring Soon Skus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "critical",
+          "low",
+          "overstock",
+          "expiring_soon_skus"
+        ],
+        "title": "BranchExceptions"
+      },
+      "BranchKpi": {
+        "properties": {
+          "branch_id": {
+            "type": "string",
+            "title": "Branch Id"
+          },
+          "stockout_rate_pct": {
+            "type": "number",
+            "title": "Stockout Rate Pct"
+          },
+          "estimated_lost_sales_idr": {
+            "type": "integer",
+            "title": "Estimated Lost Sales Idr"
+          },
+          "waste_cost_idr": {
+            "type": "integer",
+            "title": "Waste Cost Idr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "branch_id",
+          "stockout_rate_pct",
+          "estimated_lost_sales_idr",
+          "waste_cost_idr"
+        ],
+        "title": "BranchKpi"
+      },
+      "BranchListResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BranchSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "items"
+        ],
+        "title": "BranchListResponse"
+      },
+      "BranchRisk": {
+        "properties": {
+          "stockout_risk_idr": {
+            "type": "integer",
+            "title": "Stockout Risk Idr"
+          },
+          "expiry_risk_idr": {
+            "type": "integer",
+            "title": "Expiry Risk Idr"
+          },
+          "primary_risk": {
+            "type": "string",
+            "enum": [
+              "stockout",
+              "expiry",
+              "none"
+            ],
+            "title": "Primary Risk"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stockout_risk_idr",
+          "expiry_risk_idr",
+          "primary_risk"
+        ],
+        "title": "BranchRisk"
+      },
+      "BranchSummary": {
+        "properties": {
+          "branch_id": {
+            "type": "string",
+            "title": "Branch Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "store_format": {
+            "type": "string",
+            "title": "Store Format"
+          },
+          "city_label": {
+            "type": "string",
+            "title": "City Label"
+          },
+          "exceptions": {
+            "$ref": "#/components/schemas/BranchExceptions"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/BranchRisk"
+          },
+          "open_po_drafts": {
+            "type": "integer",
+            "title": "Open Po Drafts"
+          },
+          "last_count_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Count At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "branch_id",
+          "name",
+          "store_format",
+          "city_label",
+          "exceptions",
+          "risk",
+          "open_po_drafts",
+          "last_count_at"
+        ],
+        "title": "BranchSummary"
+      },
+      "BusinessCost": {
+        "properties": {
+          "stockout": {
+            "type": "integer",
+            "title": "Stockout"
+          },
+          "waste": {
+            "type": "integer",
+            "title": "Waste"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stockout",
+          "waste",
+          "total"
+        ],
+        "title": "BusinessCost"
+      },
+      "CalibrationWindow": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "CalibrationWindow"
+      },
+      "CostEstimate": {
+        "properties": {
+          "order_value_idr": {
+            "type": "integer",
+            "title": "Order Value Idr"
+          },
+          "expected_stockout_cost_idr": {
+            "type": "integer",
+            "title": "Expected Stockout Cost Idr"
+          },
+          "expected_waste_cost_idr": {
+            "type": "integer",
+            "title": "Expected Waste Cost Idr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "order_value_idr",
+          "expected_stockout_cost_idr",
+          "expected_waste_cost_idr"
+        ],
+        "title": "CostEstimate"
+      },
+      "DailyQuantiles": {
+        "properties": {
+          "p10": {
+            "type": "number",
+            "title": "P10"
+          },
+          "p50": {
+            "type": "number",
+            "title": "P50"
+          },
+          "p90": {
+            "type": "number",
+            "title": "P90"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "p10",
+          "p50",
+          "p90",
+          "date"
+        ],
+        "title": "DailyQuantiles"
+      },
+      "DecisionItem": {
+        "properties": {
+          "po_item_id": {
+            "type": "integer",
+            "title": "Po Item Id"
+          },
+          "approved_qty": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Approved Qty"
+          },
+          "override_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Override Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "po_item_id",
+          "approved_qty"
+        ],
+        "title": "DecisionItem"
+      },
+      "DecisionRequest": {
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "modify",
+              "reject"
+            ],
+            "title": "Decision"
+          },
+          "override_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Override Reason"
+          },
+          "items": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DecisionItem"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "title": "DecisionRequest"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "type": "array",
+            "title": "Details"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "details",
+          "request_id"
+        ],
+        "title": "ErrorBody"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "po_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Po Id"
+          }
+        },
+        "type": "object",
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "Explainability": {
+        "properties": {
+          "baseline_avg": {
+            "type": "number",
+            "title": "Baseline Avg"
+          },
+          "weekday_lift_pct": {
+            "type": "number",
+            "title": "Weekday Lift Pct"
+          },
+          "holiday_or_payday_flag": {
+            "type": "string",
+            "enum": [
+              "holiday",
+              "payday",
+              "both",
+              "none"
+            ],
+            "title": "Holiday Or Payday Flag"
+          },
+          "trend_direction": {
+            "type": "string",
+            "enum": [
+              "up",
+              "flat",
+              "down"
+            ],
+            "title": "Trend Direction"
+          },
+          "waste_cap_applied": {
+            "type": "boolean",
+            "title": "Waste Cap Applied"
+          },
+          "top_reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "type": "array",
+            "title": "Top Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "baseline_avg",
+          "weekday_lift_pct",
+          "holiday_or_payday_flag",
+          "trend_direction",
+          "waste_cap_applied",
+          "top_reasons"
+        ],
+        "title": "Explainability"
+      },
+      "HealthArtifacts": {
+        "properties": {
+          "metrics_json": {
+            "type": "boolean",
+            "title": "Metrics Json"
+          },
+          "production_forecast": {
+            "type": "boolean",
+            "title": "Production Forecast"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metrics_json",
+          "production_forecast"
+        ],
+        "title": "HealthArtifacts"
+      },
+      "HealthData": {
+        "properties": {
+          "is_simulated": {
+            "type": "boolean",
+            "title": "Is Simulated"
+          },
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "business_as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Business As Of Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "is_simulated",
+          "dataset_id",
+          "business_as_of_date"
+        ],
+        "title": "HealthData"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "database": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "unavailable"
+            ],
+            "title": "Database"
+          },
+          "artifacts": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HealthArtifacts"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HealthData"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "database"
+        ],
+        "title": "HealthResponse"
+      },
+      "HistoryPoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "observed_sales_qty": {
+            "type": "integer",
+            "title": "Observed Sales Qty"
+          },
+          "stockout_flag": {
+            "type": "boolean",
+            "title": "Stockout Flag"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "observed_sales_qty",
+          "stockout_flag"
+        ],
+        "title": "HistoryPoint"
+      },
+      "InventoryItem": {
+        "properties": {
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "bakery",
+              "ready_meals",
+              "chilled_dairy",
+              "beverages",
+              "snacks",
+              "pantry",
+              "household"
+            ],
+            "title": "Category"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "barcode": {
+            "type": "string",
+            "title": "Barcode"
+          },
+          "is_perishable": {
+            "type": "boolean",
+            "title": "Is Perishable"
+          },
+          "shelf_life_days": {
+            "type": "integer",
+            "title": "Shelf Life Days"
+          },
+          "lead_time_days": {
+            "type": "integer",
+            "title": "Lead Time Days"
+          },
+          "min_order_qty": {
+            "type": "integer",
+            "title": "Min Order Qty"
+          },
+          "on_hand_qty": {
+            "type": "integer",
+            "title": "On Hand Qty"
+          },
+          "on_order_qty": {
+            "type": "integer",
+            "title": "On Order Qty"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "low",
+              "overstock",
+              "healthy"
+            ],
+            "title": "Status"
+          },
+          "status_reason_code": {
+            "type": "string",
+            "enum": [
+              "OUT_OF_STOCK",
+              "COVER_BELOW_LEAD_TIME",
+              "COVER_BELOW_SAFETY",
+              "SELL_THROUGH_EXCEEDS_SHELF_LIFE",
+              "EXPIRING_SOON",
+              "EXCESS_COVER",
+              "OK"
+            ],
+            "title": "Status Reason Code"
+          },
+          "days_of_cover": {
+            "type": "number",
+            "title": "Days Of Cover"
+          },
+          "avg_daily_demand_p50": {
+            "type": "number",
+            "title": "Avg Daily Demand P50"
+          },
+          "earliest_expiry_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Earliest Expiry Date"
+          },
+          "expiring_soon_qty": {
+            "type": "integer",
+            "title": "Expiring Soon Qty"
+          },
+          "last_counted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Counted At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku_id",
+          "name",
+          "category",
+          "unit",
+          "barcode",
+          "is_perishable",
+          "shelf_life_days",
+          "lead_time_days",
+          "min_order_qty",
+          "on_hand_qty",
+          "on_order_qty",
+          "version",
+          "status",
+          "status_reason_code",
+          "days_of_cover",
+          "avg_daily_demand_p50",
+          "earliest_expiry_date",
+          "expiring_soon_qty",
+          "last_counted_at",
+          "updated_at"
+        ],
+        "title": "InventoryItem"
+      },
+      "InventoryMeta": {
+        "properties": {
+          "branch_id": {
+            "type": "string",
+            "title": "Branch Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "status_counts": {
+            "$ref": "#/components/schemas/StatusCounts"
+          },
+          "demand_source": {
+            "type": "string",
+            "enum": [
+              "forecast",
+              "history_fallback"
+            ],
+            "title": "Demand Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "branch_id",
+          "as_of",
+          "status_counts",
+          "demand_source"
+        ],
+        "title": "InventoryMeta"
+      },
+      "InventoryPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InventoryItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "has_next": {
+            "type": "boolean",
+            "title": "Has Next"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/InventoryMeta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "page",
+          "page_size",
+          "total",
+          "has_next",
+          "meta"
+        ],
+        "title": "InventoryPage"
+      },
+      "KpiResponse": {
+        "properties": {
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          },
+          "window": {
+            "$ref": "#/components/schemas/KpiWindow"
+          },
+          "operations": {
+            "$ref": "#/components/schemas/Operations"
+          },
+          "by_branch": {
+            "items": {
+              "$ref": "#/components/schemas/BranchKpi"
+            },
+            "type": "array",
+            "title": "By Branch"
+          },
+          "model_accuracy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelAccuracyBlock"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_accuracy_status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "unavailable"
+            ],
+            "title": "Model Accuracy Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "provenance",
+          "window",
+          "operations",
+          "by_branch",
+          "model_accuracy",
+          "model_accuracy_status"
+        ],
+        "title": "KpiResponse"
+      },
+      "KpiWindow": {
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date",
+            "title": "End Date"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "branch_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start_date",
+          "end_date",
+          "days",
+          "branch_id"
+        ],
+        "title": "KpiWindow"
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "LoginResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "const": "bearer",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "expires_in",
+          "user"
+        ],
+        "title": "LoginResponse"
+      },
+      "ModelAccuracy": {
+        "properties": {
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "mase": {
+            "type": "number",
+            "title": "Mase"
+          },
+          "wape_pct": {
+            "type": "number",
+            "title": "Wape Pct"
+          },
+          "pinball_p90": {
+            "type": "number",
+            "title": "Pinball P90"
+          },
+          "coverage_p90_pct": {
+            "type": "number",
+            "title": "Coverage P90 Pct"
+          },
+          "interval_coverage_p10_p90_pct": {
+            "type": "number",
+            "title": "Interval Coverage P10 P90 Pct"
+          },
+          "business_cost_idr": {
+            "$ref": "#/components/schemas/BusinessCost"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_name",
+          "mase",
+          "wape_pct",
+          "pinball_p90",
+          "coverage_p90_pct",
+          "interval_coverage_p10_p90_pct",
+          "business_cost_idr"
+        ],
+        "title": "ModelAccuracy"
+      },
+      "ModelAccuracyBlock": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "is_simulated": {
+            "type": "boolean",
+            "title": "Is Simulated"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelAccuracy"
+            },
+            "type": "array",
+            "title": "Models"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "generated_at",
+          "is_simulated",
+          "models"
+        ],
+        "title": "ModelAccuracyBlock"
+      },
+      "ModelInfo": {
+        "properties": {
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "interval_method": {
+            "type": "string",
+            "title": "Interval Method"
+          },
+          "calibration_window": {
+            "$ref": "#/components/schemas/CalibrationWindow"
+          },
+          "backtest": {
+            "$ref": "#/components/schemas/BacktestSummary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_name",
+          "run_id",
+          "interval_method",
+          "calibration_window",
+          "backtest"
+        ],
+        "title": "ModelInfo"
+      },
+      "Operations": {
+        "properties": {
+          "revenue_idr": {
+            "type": "integer",
+            "title": "Revenue Idr"
+          },
+          "stockout_rate_pct": {
+            "type": "number",
+            "title": "Stockout Rate Pct"
+          },
+          "estimated_lost_sales_idr": {
+            "type": "integer",
+            "title": "Estimated Lost Sales Idr"
+          },
+          "waste_cost_idr": {
+            "type": "integer",
+            "title": "Waste Cost Idr"
+          },
+          "waste_rate_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waste Rate Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revenue_idr",
+          "stockout_rate_pct",
+          "estimated_lost_sales_idr",
+          "waste_cost_idr",
+          "waste_rate_pct"
+        ],
+        "title": "Operations"
+      },
+      "Provenance": {
+        "properties": {
+          "is_simulated": {
+            "type": "boolean",
+            "title": "Is Simulated"
+          },
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "generator": {
+            "type": "string",
+            "title": "Generator"
+          },
+          "random_seed": {
+            "type": "integer",
+            "title": "Random Seed"
+          },
+          "history_start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "History Start Date"
+          },
+          "history_end_date": {
+            "type": "string",
+            "format": "date",
+            "title": "History End Date"
+          },
+          "business_as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Business As Of Date"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "is_simulated",
+          "dataset_id",
+          "generator",
+          "random_seed",
+          "history_start_date",
+          "history_end_date",
+          "business_as_of_date",
+          "disclaimer"
+        ],
+        "title": "Provenance"
+      },
+      "PurchaseOrderCreate": {
+        "properties": {
+          "branch_id": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 1,
+            "title": "Branch Id"
+          },
+          "horizon_days": {
+            "type": "integer",
+            "maximum": 14.0,
+            "minimum": 1.0,
+            "title": "Horizon Days",
+            "default": 7
+          },
+          "service_level": {
+            "type": "number",
+            "enum": [
+              0.8,
+              0.85,
+              0.9,
+              0.95
+            ],
+            "title": "Service Level",
+            "default": 0.9
+          },
+          "sku_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "branch_id"
+        ],
+        "title": "PurchaseOrderCreate"
+      },
+      "PurchaseOrderDetail": {
+        "properties": {
+          "po_id": {
+            "type": "integer",
+            "title": "Po Id"
+          },
+          "branch_id": {
+            "type": "string",
+            "title": "Branch Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "approved",
+              "rejected"
+            ],
+            "title": "Status"
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "approve",
+                  "modify",
+                  "reject"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision"
+          },
+          "horizon_days": {
+            "type": "integer",
+            "title": "Horizon Days"
+          },
+          "service_level": {
+            "type": "number",
+            "title": "Service Level"
+          },
+          "forecast_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Run Id"
+          },
+          "item_count": {
+            "type": "integer",
+            "title": "Item Count"
+          },
+          "total_recommended_value_idr": {
+            "type": "integer",
+            "title": "Total Recommended Value Idr"
+          },
+          "total_approved_value_idr": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Approved Value Idr"
+          },
+          "created_by": {
+            "type": "string",
+            "title": "Created By"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "decided_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided By"
+          },
+          "decided_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided At"
+          },
+          "decision_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Reason"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseOrderItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/Warning_"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "po_id",
+          "branch_id",
+          "status",
+          "decision",
+          "horizon_days",
+          "service_level",
+          "forecast_run_id",
+          "item_count",
+          "total_recommended_value_idr",
+          "total_approved_value_idr",
+          "created_by",
+          "created_at",
+          "decided_by",
+          "decided_at",
+          "items"
+        ],
+        "title": "PurchaseOrderDetail"
+      },
+      "PurchaseOrderItem": {
+        "properties": {
+          "po_item_id": {
+            "type": "integer",
+            "title": "Po Item Id"
+          },
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "is_perishable": {
+            "type": "boolean",
+            "title": "Is Perishable"
+          },
+          "recommended_qty": {
+            "type": "integer",
+            "title": "Recommended Qty"
+          },
+          "approved_qty": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved Qty"
+          },
+          "override_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Override Reason"
+          },
+          "unit_cost_idr": {
+            "type": "integer",
+            "title": "Unit Cost Idr"
+          },
+          "demand": {
+            "$ref": "#/components/schemas/Quantiles"
+          },
+          "on_hand_at_draft": {
+            "type": "integer",
+            "title": "On Hand At Draft"
+          },
+          "waste_cap_applied": {
+            "type": "boolean",
+            "title": "Waste Cap Applied"
+          },
+          "explainability": {
+            "$ref": "#/components/schemas/Explainability"
+          }
+        },
+        "type": "object",
+        "required": [
+          "po_item_id",
+          "sku_id",
+          "name",
+          "is_perishable",
+          "recommended_qty",
+          "approved_qty",
+          "override_reason",
+          "unit_cost_idr",
+          "demand",
+          "on_hand_at_draft",
+          "waste_cap_applied",
+          "explainability"
+        ],
+        "title": "PurchaseOrderItem"
+      },
+      "PurchaseOrderPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseOrderSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "has_next": {
+            "type": "boolean",
+            "title": "Has Next"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "page",
+          "page_size",
+          "total",
+          "has_next"
+        ],
+        "title": "PurchaseOrderPage"
+      },
+      "PurchaseOrderSummary": {
+        "properties": {
+          "po_id": {
+            "type": "integer",
+            "title": "Po Id"
+          },
+          "branch_id": {
+            "type": "string",
+            "title": "Branch Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "approved",
+              "rejected"
+            ],
+            "title": "Status"
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "approve",
+                  "modify",
+                  "reject"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision"
+          },
+          "horizon_days": {
+            "type": "integer",
+            "title": "Horizon Days"
+          },
+          "service_level": {
+            "type": "number",
+            "title": "Service Level"
+          },
+          "forecast_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Run Id"
+          },
+          "item_count": {
+            "type": "integer",
+            "title": "Item Count"
+          },
+          "total_recommended_value_idr": {
+            "type": "integer",
+            "title": "Total Recommended Value Idr"
+          },
+          "total_approved_value_idr": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Approved Value Idr"
+          },
+          "created_by": {
+            "type": "string",
+            "title": "Created By"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "decided_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided By"
+          },
+          "decided_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "po_id",
+          "branch_id",
+          "status",
+          "decision",
+          "horizon_days",
+          "service_level",
+          "forecast_run_id",
+          "item_count",
+          "total_recommended_value_idr",
+          "total_approved_value_idr",
+          "created_by",
+          "created_at",
+          "decided_by",
+          "decided_at"
+        ],
+        "title": "PurchaseOrderSummary"
+      },
+      "Quantiles": {
+        "properties": {
+          "p10": {
+            "type": "number",
+            "title": "P10"
+          },
+          "p50": {
+            "type": "number",
+            "title": "P50"
+          },
+          "p90": {
+            "type": "number",
+            "title": "P90"
+          }
+        },
+        "type": "object",
+        "required": [
+          "p10",
+          "p50",
+          "p90"
+        ],
+        "title": "Quantiles"
+      },
+      "Reason": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "params": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Params"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "params",
+          "message"
+        ],
+        "title": "Reason"
+      },
+      "Recommendation": {
+        "properties": {
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "bakery",
+              "ready_meals",
+              "chilled_dairy",
+              "beverages",
+              "snacks",
+              "pantry",
+              "household"
+            ],
+            "title": "Category"
+          },
+          "is_perishable": {
+            "type": "boolean",
+            "title": "Is Perishable"
+          },
+          "shelf_life_days": {
+            "type": "integer",
+            "title": "Shelf Life Days"
+          },
+          "lead_time_days": {
+            "type": "integer",
+            "title": "Lead Time Days"
+          },
+          "min_order_qty": {
+            "type": "integer",
+            "title": "Min Order Qty"
+          },
+          "on_hand_qty": {
+            "type": "integer",
+            "title": "On Hand Qty"
+          },
+          "on_order_qty": {
+            "type": "integer",
+            "title": "On Order Qty"
+          },
+          "inventory_status": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "low",
+              "overstock",
+              "healthy"
+            ],
+            "title": "Inventory Status"
+          },
+          "demand": {
+            "$ref": "#/components/schemas/Quantiles"
+          },
+          "recommended_order_qty": {
+            "type": "integer",
+            "title": "Recommended Order Qty"
+          },
+          "cost_estimate": {
+            "$ref": "#/components/schemas/CostEstimate"
+          },
+          "explainability": {
+            "$ref": "#/components/schemas/Explainability"
+          },
+          "daily": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DailyQuantiles"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daily"
+          },
+          "history": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/HistoryPoint"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku_id",
+          "name",
+          "category",
+          "is_perishable",
+          "shelf_life_days",
+          "lead_time_days",
+          "min_order_qty",
+          "on_hand_qty",
+          "on_order_qty",
+          "inventory_status",
+          "demand",
+          "recommended_order_qty",
+          "cost_estimate",
+          "explainability"
+        ],
+        "title": "Recommendation"
+      },
+      "RecommendationsResponse": {
+        "properties": {
+          "branch_id": {
+            "type": "string",
+            "title": "Branch Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "horizon_days": {
+            "type": "integer",
+            "title": "Horizon Days"
+          },
+          "service_level": {
+            "type": "number",
+            "title": "Service Level"
+          },
+          "is_simulated": {
+            "type": "boolean",
+            "title": "Is Simulated",
+            "default": true
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelInfo"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "branch_id",
+          "as_of",
+          "horizon_days",
+          "service_level",
+          "model",
+          "items"
+        ],
+        "title": "RecommendationsResponse"
+      },
+      "ServerSnapshot": {
+        "properties": {
+          "on_hand_qty": {
+            "type": "integer",
+            "title": "On Hand Qty"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "updated_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated By"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "simulation",
+              "stock_count"
+            ],
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "on_hand_qty",
+          "version",
+          "updated_at",
+          "updated_by",
+          "source"
+        ],
+        "title": "ServerSnapshot"
+      },
+      "StatusCounts": {
+        "properties": {
+          "critical": {
+            "type": "integer",
+            "title": "Critical"
+          },
+          "low": {
+            "type": "integer",
+            "title": "Low"
+          },
+          "healthy": {
+            "type": "integer",
+            "title": "Healthy"
+          },
+          "overstock": {
+            "type": "integer",
+            "title": "Overstock"
+          }
+        },
+        "type": "object",
+        "required": [
+          "critical",
+          "low",
+          "healthy",
+          "overstock"
+        ],
+        "title": "StatusCounts"
+      },
+      "StockCountBatch": {
+        "properties": {
+          "device_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Id"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/StockCountEvent"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Events"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "events"
+        ],
+        "title": "StockCountBatch"
+      },
+      "StockCountBatchResponse": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/StockCountResult"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/BatchSummary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "results",
+          "summary"
+        ],
+        "title": "StockCountBatchResponse"
+      },
+      "StockCountEvent": {
+        "properties": {
+          "client_event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Client Event Id"
+          },
+          "branch_id": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 1,
+            "title": "Branch Id"
+          },
+          "sku_id": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 1,
+            "title": "Sku Id"
+          },
+          "counted_qty": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Counted Qty"
+          },
+          "base_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Base Version"
+          },
+          "counted_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Counted At"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "keep_mine"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution"
+          },
+          "supersedes_client_event_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supersedes Client Event Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "client_event_id",
+          "branch_id",
+          "sku_id",
+          "counted_qty",
+          "base_version",
+          "counted_at"
+        ],
+        "title": "StockCountEvent"
+      },
+      "StockCountResult": {
+        "properties": {
+          "client_event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Client Event Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "duplicate",
+              "conflict"
+            ],
+            "title": "Status"
+          },
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "original_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "accepted",
+                  "conflict"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Status"
+          },
+          "your_counted_qty": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Your Counted Qty"
+          },
+          "your_base_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Your Base Version"
+          },
+          "server_snapshot": {
+            "$ref": "#/components/schemas/ServerSnapshot"
+          }
+        },
+        "type": "object",
+        "required": [
+          "client_event_id",
+          "status",
+          "sku_id",
+          "server_snapshot"
+        ],
+        "title": "StockCountResult"
+      },
+      "UserOut": {
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "branch_staff",
+              "area_manager"
+            ],
+            "title": "Role"
+          },
+          "branch_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch Id"
+          },
+          "area_code": {
+            "type": "string",
+            "title": "Area Code"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id",
+          "username",
+          "display_name",
+          "role",
+          "branch_id",
+          "area_code",
+          "is_demo"
+        ],
+        "title": "UserOut"
+      },
+      "Warning_": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "const": "ABOVE_SHELF_LIFE_CAP",
+            "title": "Code"
+          },
+          "po_item_id": {
+            "type": "integer",
+            "title": "Po Item Id"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "po_item_id",
+          "message"
+        ],
+        "title": "Warning"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "description": "JWT from POST /api/v1/auth/login",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "health",
+      "description": "Liveness and readiness."
+    },
+    {
+      "name": "auth",
+      "description": "Demo-account login (JWT, HS256)."
+    },
+    {
+      "name": "branches",
+      "description": "Exception overview and inventory."
+    },
+    {
+      "name": "stock-counts",
+      "description": "Idempotent offline stock-count sync."
+    },
+    {
+      "name": "forecasts",
+      "description": "Calibrated recommendations."
+    },
+    {
+      "name": "purchase-orders",
+      "description": "Draft, review, decide."
+    },
+    {
+      "name": "analytics",
+      "description": "KPIs and backtest accuracy."
+    }
+  ]
+}

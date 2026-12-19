@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------------------
+# Local assistant / agent instruction files: never tracked in this repository
+# ---------------------------------------------------------------------------
+CLAUDE.md
+**/CLAUDE.md
+.claude/
+AGENTS.md
+**/AGENTS.md
+PROMPT.md
+**/PROMPT.md
+.cursorrules
+.cursor/
+
+# ---------------------------------------------------------------------------
+# Secrets and local environment
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------------------------------------------------------------------------
+# Generated databases (rebuilt deterministically by backend/data/data_pipeline.py)
+# ---------------------------------------------------------------------------
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# Flutter / Dart
+# ---------------------------------------------------------------------------
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+mobile/build/
+mobile/coverage/
+*.iml
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+mobile/android/key.properties
+mobile/android/**/*.jks
+mobile/android/**/*.keystore
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/Flutter.framework
+mobile/ios/Flutter/Flutter.podspec
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/ephemeral/
+mobile/ios/Flutter/flutter_export_environment.sh
+mobile/ios/Runner/GeneratedPluginRegistrant.*
+**/xcuserdata/
+
+# ---------------------------------------------------------------------------
+# OS / editor
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log
+
+# Private notes (not published)
+docs/private/
+
+
+# Raw output of mobile/tool/capture_screenshots_test.dart (framed copies live in docs/media/)
+docs/screenshots/

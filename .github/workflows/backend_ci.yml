@@ -1,0 +1,64 @@
+name: backend-ci
+
+on:
+  push:
+    paths:
+      - "backend/**"
+      - "dashboard/**"
+      - "docs/openapi.json"
+      - "mobile/assets/fixtures/**"
+      - "mobile/test/fixtures/**"
+      - ".github/workflows/backend_ci.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "dashboard/**"
+      - "docs/openapi.json"
+      - "mobile/assets/fixtures/**"
+      - "mobile/test/fixtures/**"
+      - ".github/workflows/backend_ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.15"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      # LightGBM links against the OpenMP runtime. forecasting.py fails loudly without it.
+      - name: Install OpenMP runtime
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgomp1
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+          ruff check ../dashboard
+          ruff format --check ../dashboard
+
+      - name: OpenAPI document is current
+        run: python -m app.export_openapi --check
+
+      # Builds the simulated database and a reduced forecasting run in a temp dir, then
+      # tests the pipeline, SQL, forecasting, API, dashboard helpers and mobile fixtures.
+      - name: Tests (pytest)
+        run: python -m pytest

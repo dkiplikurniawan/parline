@@ -1,0 +1,85 @@
+# Streamlit settings for `streamlit run dashboard/app.py` from the repository root.
+# Colours are the design tokens of docs/UX_SPEC.md §3 (same brand, canvas and status tones as
+# the mobile app). The charts use a palette validated on a light surface, so the dashboard runs
+# light.
+
+[server]
+# Serves dashboard/static/ (the bundled Plus Jakarta Sans files) at app/static/.
+enableStaticServing = true
+
+[client]
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#B93815"
+backgroundColor = "#F2F4F7"
+secondaryBackgroundColor = "#F9FAFB"
+textColor = "#101828"
+linkColor = "#B93815"
+linkUnderline = false
+font = "PlusJakartaSans, system-ui, -apple-system, 'Segoe UI', sans-serif"
+headingFont = "PlusJakartaSans, system-ui, -apple-system, 'Segoe UI', sans-serif"
+headingFontWeights = 700
+metricValueFontSize = "1.625rem"
+metricValueFontWeight = 700
+baseRadius = "12px"
+buttonRadius = "12px"
+# border-strong: inputs, radios and expanders keep a 3:1 boundary (UX_SPEC §2.2). Cards and
+# tables override it with their own lighter styling.
+borderColor = "#667085"
+showWidgetBorder = true
+showSidebarBorder = false
+dataframeBorderColor = "#EAECF0"
+dataframeHeaderBackgroundColor = "#F9FAFB"
+dataframeHeaderTextColor = "#475467"
+# Alert and badge tones (text / fill), each ≥ 4.5:1 (UX_SPEC §3.4).
+blueColor = "#1E429F"
+blueTextColor = "#1E429F"
+blueBackgroundColor = "#EFF4FF"
+redColor = "#B42318"
+redTextColor = "#B42318"
+redBackgroundColor = "#FEF3F2"
+yellowColor = "#93370D"
+yellowTextColor = "#93370D"
+yellowBackgroundColor = "#FFFAEB"
+greenColor = "#05603A"
+greenTextColor = "#05603A"
+greenBackgroundColor = "#ECFDF3"
+orangeColor = "#B93815"
+orangeTextColor = "#B93815"
+orangeBackgroundColor = "#FEF6EE"
+violetColor = "#5925DC"
+violetTextColor = "#5925DC"
+violetBackgroundColor = "#F4F3FF"
+grayColor = "#475467"
+grayTextColor = "#344054"
+grayBackgroundColor = "#F2F4F7"
+
+[[theme.fontFaces]]
+family = "PlusJakartaSans"
+url = "app/static/fonts/PlusJakartaSans-Regular.ttf"
+weight = 400
+
+[[theme.fontFaces]]
+family = "PlusJakartaSans"
+url = "app/static/fonts/PlusJakartaSans-Medium.ttf"
+weight = 500
+
+[[theme.fontFaces]]
+family = "PlusJakartaSans"
+url = "app/static/fonts/PlusJakartaSans-SemiBold.ttf"
+weight = 600
+
+[[theme.fontFaces]]
+family = "PlusJakartaSans"
+url = "app/static/fonts/PlusJakartaSans-Bold.ttf"
+weight = 700
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F4F7"
+borderColor = "#667085"

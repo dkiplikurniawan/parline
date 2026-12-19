@@ -1,0 +1,5 @@
+# Same rules as the backend; `ui` and `utils` are the dashboard's own modules.
+extend = "../backend/pyproject.toml"
+
+[lint.isort]
+known-first-party = ["app", "data", "ui", "utils"]

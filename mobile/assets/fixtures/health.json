@@ -1,0 +1,14 @@
+{
+  "status": "ok",
+  "version": "1.0.0",
+  "database": "ok",
+  "artifacts": {
+    "metrics_json": true,
+    "production_forecast": true
+  },
+  "data": {
+    "is_simulated": true,
+    "dataset_id": "parline-sim-v1",
+    "business_as_of_date": "2026-12-01"
+  }
+}

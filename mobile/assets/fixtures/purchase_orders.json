@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "po_id": 1002,
+      "branch_id": "BR05",
+      "status": "rejected",
+      "decision": "reject",
+      "horizon_days": 7,
+      "service_level": 0.9,
+      "forecast_run_id": "production-20261201",
+      "item_count": 37,
+      "total_recommended_value_idr": 6509000,
+      "total_approved_value_idr": 0,
+      "created_by": "manager.area1",
+      "created_at": "2026-12-01T00:31:00Z",
+      "decided_by": "manager.area1",
+      "decided_at": "2026-12-01T00:32:00Z"
+    },
+    {
+      "po_id": 1001,
+      "branch_id": "BR01",
+      "status": "draft",
+      "decision": null,
+      "horizon_days": 7,
+      "service_level": 0.9,
+      "forecast_run_id": "production-20261201",
+      "item_count": 30,
+      "total_recommended_value_idr": 9375500,
+      "total_approved_value_idr": null,
+      "created_by": "manager.area1",
+      "created_at": "2026-12-01T00:30:00Z",
+      "decided_by": null,
+      "decided_at": null
+    }
+  ],
+  "page": 1,
+  "page_size": 25,
+  "total": 2,
+  "has_next": false
+}

@@ -1,0 +1,267 @@
+{
+  "description": "Demo/offline mock fixtures recorded from the ParLine API by backend/app/export_fixtures.py. SIMULATED data for a fictional retail chain; tokens are inert placeholders; timestamps are frozen at the business date.",
+  "is_simulated": true,
+  "files": [
+    {
+      "file": "login_branch_staff.json",
+      "endpoint": "POST /api/v1/auth/login",
+      "status": 200,
+      "schema": "LoginResponse",
+      "username": "staff.central"
+    },
+    {
+      "file": "login_area_manager.json",
+      "endpoint": "POST /api/v1/auth/login",
+      "status": 200,
+      "schema": "LoginResponse",
+      "username": "manager.area1"
+    },
+    {
+      "file": "health.json",
+      "endpoint": "GET /health",
+      "status": 200,
+      "schema": "HealthResponse"
+    },
+    {
+      "file": "branches.json",
+      "endpoint": "GET /api/v1/branches",
+      "status": 200,
+      "schema": "BranchListResponse"
+    },
+    {
+      "file": "inventory_BR01.json",
+      "endpoint": "GET /api/v1/branches/{branch_id}/inventory",
+      "status": 200,
+      "schema": "InventoryPage",
+      "branch_id": "BR01"
+    },
+    {
+      "file": "recommendations_BR01_en.json",
+      "endpoint": "GET /api/v1/forecasts/recommendations",
+      "status": 200,
+      "schema": "RecommendationsResponse",
+      "branch_id": "BR01",
+      "language": "en"
+    },
+    {
+      "file": "recommendations_BR01_id.json",
+      "endpoint": "GET /api/v1/forecasts/recommendations",
+      "status": 200,
+      "schema": "RecommendationsResponse",
+      "branch_id": "BR01",
+      "language": "id"
+    },
+    {
+      "file": "inventory_BR02.json",
+      "endpoint": "GET /api/v1/branches/{branch_id}/inventory",
+      "status": 200,
+      "schema": "InventoryPage",
+      "branch_id": "BR02"
+    },
+    {
+      "file": "recommendations_BR02_en.json",
+      "endpoint": "GET /api/v1/forecasts/recommendations",
+      "status": 200,
+      "schema": "RecommendationsResponse",
+      "branch_id": "BR02",
+      "language": "en"
+    },
+    {
+      "file": "recommendations_BR02_id.json",
+      "endpoint": "GET /api/v1/forecasts/recommendations",
+      "status": 200,
+      "schema": "RecommendationsResponse",
+      "branch_id": "BR02",
+      "language": "id"
+    },
+    {
+      "file": "inventory_BR03.json",
+      "endpoint": "GET /api/v1/branches/{branch_id}/inventory",
+      "status": 200,
+      "schema": "InventoryPage",
+      "branch_id": "BR03"
+    },
+    {
+      "file": "recommendations_BR03_en.json",
+      "endpoint": "GET /api/v1/forecasts/recommendations",
+      "status": 200,
+      "schema": "RecommendationsResponse",
+      "branch_id": "BR03",
+      "language": "en"
+    },
+    {
+      "file": "recommendations_BR03_id.json",
+      "endpoint": "GET /api/v1/forecasts/recommendations",
+      "status": 200,
+      "schema": "RecommendationsResponse",
+      "branch_id": "BR03",
+      "language": "id"
+    },
+    {
+      "file": "inventory_BR04.json",
+      "endpoint": "GET /api/v1/branches/{branch_id}/inventory",
+      "status": 200,
+      "schema": "InventoryPage",
+      "branch_id": "BR04"
+    },
+    {
+      "file": "recommendations_BR04_en.json",
+      "endpoint": "GET /api/v1/forecasts/recommendations",
+      "status": 200,
+      "schema": "RecommendationsResponse",
+      "branch_id": "BR04",
+      "language": "en"
+    },
+    {
+      "file": "recommendations_BR04_id.json",
+      "endpoint": "GET /api/v1/forecasts/recommendations",
+      "status": 200,
+      "schema": "RecommendationsResponse",
+      "branch_id": "BR04",
+      "language": "id"
+    },
+    {
+      "file": "inventory_BR05.json",
+      "endpoint": "GET /api/v1/branches/{branch_id}/inventory",
+      "status": 200,
+      "schema": "InventoryPage",
+      "branch_id": "BR05"
+    },
+    {
+      "file": "recommendations_BR05_en.json",
+      "endpoint": "GET /api/v1/forecasts/recommendations",
+      "status": 200,
+      "schema": "RecommendationsResponse",
+      "branch_id": "BR05",
+      "language": "en"
+    },
+    {
+      "file": "recommendations_BR05_id.json",
+      "endpoint": "GET /api/v1/forecasts/recommendations",
+      "status": 200,
+      "schema": "RecommendationsResponse",
+      "branch_id": "BR05",
+      "language": "id"
+    },
+    {
+      "file": "kpis_all.json",
+      "endpoint": "GET /api/v1/analytics/kpis",
+      "status": 200,
+      "schema": "KpiResponse"
+    },
+    {
+      "file": "kpis_BR01.json",
+      "endpoint": "GET /api/v1/analytics/kpis",
+      "status": 200,
+      "schema": "KpiResponse",
+      "branch_id": "BR01"
+    },
+    {
+      "file": "kpis_BR02.json",
+      "endpoint": "GET /api/v1/analytics/kpis",
+      "status": 200,
+      "schema": "KpiResponse",
+      "branch_id": "BR02"
+    },
+    {
+      "file": "kpis_BR03.json",
+      "endpoint": "GET /api/v1/analytics/kpis",
+      "status": 200,
+      "schema": "KpiResponse",
+      "branch_id": "BR03"
+    },
+    {
+      "file": "kpis_BR04.json",
+      "endpoint": "GET /api/v1/analytics/kpis",
+      "status": 200,
+      "schema": "KpiResponse",
+      "branch_id": "BR04"
+    },
+    {
+      "file": "kpis_BR05.json",
+      "endpoint": "GET /api/v1/analytics/kpis",
+      "status": 200,
+      "schema": "KpiResponse",
+      "branch_id": "BR05"
+    },
+    {
+      "file": "purchase_order_1001_en.json",
+      "endpoint": "GET /api/v1/purchase-orders/{po_id}",
+      "status": 200,
+      "schema": "PurchaseOrderDetail",
+      "po_id": 1001,
+      "language": "en"
+    },
+    {
+      "file": "purchase_order_1001_id.json",
+      "endpoint": "GET /api/v1/purchase-orders/{po_id}",
+      "status": 200,
+      "schema": "PurchaseOrderDetail",
+      "po_id": 1001,
+      "language": "id"
+    },
+    {
+      "file": "purchase_order_1002_en.json",
+      "endpoint": "GET /api/v1/purchase-orders/{po_id}",
+      "status": 200,
+      "schema": "PurchaseOrderDetail",
+      "po_id": 1002,
+      "language": "en"
+    },
+    {
+      "file": "purchase_order_1002_id.json",
+      "endpoint": "GET /api/v1/purchase-orders/{po_id}",
+      "status": 200,
+      "schema": "PurchaseOrderDetail",
+      "po_id": 1002,
+      "language": "id"
+    },
+    {
+      "file": "purchase_orders.json",
+      "endpoint": "GET /api/v1/purchase-orders",
+      "status": 200,
+      "schema": "PurchaseOrderPage"
+    },
+    {
+      "file": "error_po_not_draft.json",
+      "endpoint": "POST /api/v1/purchase-orders/{po_id}/decision",
+      "status": 409,
+      "schema": "ErrorResponse"
+    },
+    {
+      "file": "decision_inputs_BR01.json",
+      "endpoint": null,
+      "status": null,
+      "schema": "MockDecisionInputs",
+      "branch_id": "BR01"
+    },
+    {
+      "file": "decision_inputs_BR02.json",
+      "endpoint": null,
+      "status": null,
+      "schema": "MockDecisionInputs",
+      "branch_id": "BR02"
+    },
+    {
+      "file": "decision_inputs_BR03.json",
+      "endpoint": null,
+      "status": null,
+      "schema": "MockDecisionInputs",
+      "branch_id": "BR03"
+    },
+    {
+      "file": "decision_inputs_BR04.json",
+      "endpoint": null,
+      "status": null,
+      "schema": "MockDecisionInputs",
+      "branch_id": "BR04"
+    },
+    {
+      "file": "decision_inputs_BR05.json",
+      "endpoint": null,
+      "status": null,
+      "schema": "MockDecisionInputs",
+      "branch_id": "BR05"
+    }
+  ]
+}

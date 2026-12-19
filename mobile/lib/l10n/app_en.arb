@@ -1,0 +1,916 @@
+{
+  "@@locale": "en",
+  "appTitle": "ParLine",
+  "demoDisclosure": "Demo data — simulated for a fictional chain, not real business results.",
+  "demoAccountsDisclosure": "Demo accounts · simulated data for a fictional retail chain.",
+  "demoChip": "Demo",
+  "mockModeLabel": "Demo/offline mock mode",
+  "mockModeHelper": "Uses built-in sample data. No server needed.",
+  "signInTitle": "Sign in to ParLine",
+  "loginTagline": "Offline-first stock counts and calibrated restock advice.",
+  "demoRole": "Demo role",
+  "roleStaff": "Branch staff",
+  "roleManager": "Area manager",
+  "username": "Username",
+  "password": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "signIn": "Sign in",
+  "signingIn": "Signing in…",
+  "usernameRequired": "Enter your username.",
+  "passwordRequired": "Enter your password.",
+  "errorInvalidCredentials": "Username or password is incorrect.",
+  "errorServerUnreachable": "Can't reach the server. Turn on mock mode to explore with sample data.",
+  "useMockMode": "Use mock mode",
+  "navHome": "Home",
+  "navInventory": "Inventory",
+  "navScan": "Scan",
+  "navOutbox": "Outbox",
+  "navSettings": "Settings",
+  "navBadge": "{count} waiting",
+  "@navBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "navOverview": "Overview",
+  "navOrders": "Orders",
+  "navAccuracy": "Accuracy",
+  "statusCritical": "Critical",
+  "statusLow": "Low",
+  "statusHealthy": "Healthy",
+  "statusOverstock": "Overstock",
+  "statusExpiry": "Expiry risk",
+  "statusPending": "Pending sync",
+  "statusConflict": "Needs review",
+  "statusSynced": "Synced",
+  "statusFailed": "Failed · retrying",
+  "statusSyncing": "Syncing…",
+  "statusDraft": "Draft",
+  "statusApproved": "Approved",
+  "statusRejected": "Rejected",
+  "reasonOutOfStock": "Out of stock",
+  "reasonCoverBelowLeadTime": "Runs out before the next delivery",
+  "reasonCoverBelowSafety": "Below safety cover",
+  "reasonSellThrough": "Won't sell before expiry",
+  "reasonExpiringSoon": "Expiring within 48 hours",
+  "reasonExcessCover": "More than 45 days of cover",
+  "reasonOk": "Within target cover",
+  "offlineBanner": "You're offline · {count, plural, =0{no counts queued} =1{1 count queued} other{{count} counts queued}}",
+  "@offlineBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncNow": "Sync now",
+  "syncNowShort": "Sync",
+  "syncWhenOnline": "Sync when online",
+  "pillPending": "{count} pending",
+  "@pillPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pillConflict": "{count} to review",
+  "@pillConflict": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pillFailed": "{count} failed",
+  "@pillFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kpiExpiring": "Expiring ≤ 48 h",
+  "welcomeBack": "Welcome back",
+  "needsAttention": "Needs attention",
+  "ofItems": "{total, plural, =1{of 1 item} other{of {total} items}}",
+  "@ofItems": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "healthyShare": "{count, plural, =1{1 item healthy ({percent})} other{{count} items healthy ({percent})}}",
+  "@healthyShare": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "asOfDate": "As of {date}",
+  "@asOfDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "seeAll": "See all",
+  "mostUrgent": "Most urgent now",
+  "homeEmpty": "All stock looks healthy. Nothing urgent this shift.",
+  "viewInventory": "View inventory",
+  "conflictBanner": "{count, plural, =1{1 count needs review} other{{count} counts need review}}",
+  "@conflictBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "review": "Review",
+  "savedDataFrom": "Showing saved data from {time}",
+  "@savedDataFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotRefresh": "Couldn't refresh. Showing data from {time}.",
+  "@couldNotRefresh": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tryAgain": "Try again",
+  "loadFailedTitle": "Couldn't load this screen",
+  "searchHint": "Search name or SKU",
+  "scanBarcode": "Scan barcode",
+  "filterAll": "All",
+  "sortBy": "Sort",
+  "sortUrgency": "Most urgent",
+  "sortName": "Name",
+  "sortCover": "Days of cover",
+  "noMatch": "No items match '{query}'. Check the spelling or scan the barcode.",
+  "@noMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "clearSearch": "Clear search",
+  "noItemsForStatus": "No items are {status} right now.",
+  "@noItemsForStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "onHand": "On hand",
+  "countAction": "Count",
+  "daysOfCover": "{days} days of cover",
+  "@daysOfCover": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "expiresOn": "exp. {date}",
+  "@expiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "expiringQty": "{qty} expiring ≤ 48 h",
+  "@expiringQty": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "localQty": "Counted {qty} on this phone",
+  "@localQty": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "systemQty": "System: {qty} {unit} · v{version}",
+  "@systemQty": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "countedQty": "Counted quantity",
+  "decrease": "Decrease",
+  "increase": "Increase",
+  "note": "Note (optional)",
+  "saveCount": "Save count",
+  "savedLocally": "Saved on this phone · will sync",
+  "undo": "Undo",
+  "qtyInvalid": "Enter a whole number from 0 to 9,999.",
+  "qtyMuchLower": "Much lower than expected (~{expected}). Double-check?",
+  "@qtyMuchLower": {
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "qtyMuchHigher": "Much higher than expected (~{expected}). Double-check?",
+  "@qtyMuchHigher": {
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "earlierConflict": "An earlier count of this item needs review.",
+  "scanInstruction": "Point at the barcode",
+  "startingCamera": "Starting camera…",
+  "searchInstead": "Search instead",
+  "torch": "Torch",
+  "cameraDenied": "Camera access is off. You can still search by name or SKU.",
+  "cameraUnavailable": "No camera is available on this device. Search by name or SKU instead.",
+  "unknownBarcode": "No item with barcode {code}",
+  "@unknownBarcode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "searchByName": "Search by name",
+  "matchedFromCache": "Matched from saved data",
+  "outboxSummary": "{pending} pending · {conflicts} need review",
+  "@outboxSummary": {
+    "placeholders": {
+      "pending": {
+        "type": "int"
+      },
+      "conflicts": {
+        "type": "int"
+      }
+    }
+  },
+  "lastSync": "Last sync {time}",
+  "@lastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "neverSynced": "Not synced yet",
+  "outboxEmpty": "Everything's synced. Counts you save offline will wait here.",
+  "offlineWillSync": "Offline · will sync automatically when you're back online",
+  "retryIn": "retry in {seconds} s",
+  "@retryIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "attempts": "{count, plural, =1{1 attempt} other{{count} attempts}}",
+  "@attempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countedAt": "Counted {qty} · {time}",
+  "@countedAt": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictTitle": "This item changed while you were offline",
+  "yourCount": "Your count",
+  "serverCount": "Server",
+  "yourCountDetail": "{qty} · {time} on this phone",
+  "@yourCountDetail": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "serverCountDetail": "{qty} · updated by {user}",
+  "@serverCountDetail": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "keepMine": "Keep my count ({qty})",
+  "@keepMine": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "useServer": "Use server count ({qty})",
+  "@useServer": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictHelp": "Keep yours if you just counted it. Use the server count if someone recounted after you.",
+  "resolvedKeepMine": "Your count will be sent again.",
+  "resolvedUseServer": "Server count kept.",
+  "settingsTitle": "Settings",
+  "language": "Language",
+  "languageChanged": "Language changed to English",
+  "dataMode": "Data",
+  "dataModeLive": "Live API",
+  "dataModeMock": "Demo mock data",
+  "dataModeHelp": "Changing the data mode signs you out.",
+  "syncLog": "Sync log",
+  "about": "About & data disclaimer",
+  "account": "Account",
+  "signOut": "Sign out",
+  "signOutUnsynced": "{count, plural, =1{1 count hasn't synced} other{{count} counts haven't synced}}. Sign out anyway? They stay on this phone.",
+  "@signOutUnsynced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "signOutAnyway": "Sign out anyway",
+  "syncLogEmpty": "No sync attempts yet.",
+  "triggerManual": "Manual",
+  "triggerAuto": "Automatic",
+  "triggerReconnect": "Back online",
+  "syncLogEntry": "{sent} sent · {accepted} accepted · {duplicate} duplicate · {conflict} conflict",
+  "@syncLogEntry": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "accepted": {
+        "type": "int"
+      },
+      "duplicate": {
+        "type": "int"
+      },
+      "conflict": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutDataTitle": "Simulated data",
+  "datasetId": "Dataset",
+  "dataWindow": "History",
+  "businessDate": "Business date",
+  "randomSeed": "Random seed",
+  "generator": "Generator",
+  "modelTitle": "Forecast model",
+  "metricsSource": "Metrics come from metrics.json generated by forecasting.py.",
+  "usabilityStatus": "Usability testing: [TO_BE_MEASURED]",
+  "licenses": "Open-source licences",
+  "overviewSummary": "{amount} at risk across {count} branches today (simulated)",
+  "@overviewSummary": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moneyAtRisk": "Money at risk",
+  "riskAcrossBranches": "at risk across {count} branches today (simulated)",
+  "@riskAcrossBranches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "draftsToReview": "{count, plural, =0{No drafts to review} =1{1 draft to review} other{{count} drafts to review}}",
+  "@draftsToReview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "criticalItems": "{count, plural, =1{1 critical item} other{{count} critical items}}",
+  "@criticalItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "branchesTitle": "Branches",
+  "riskStockout": "Stockout risk",
+  "riskNone": "No risk",
+  "openDrafts": "{count, plural, =0{No open drafts} =1{1 open draft} other{{count} open drafts}}",
+  "@openDrafts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastCount": "Last count {time}",
+  "@lastCount": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noCountYet": "No counts yet",
+  "overviewEmpty": "No exceptions across your branches today.",
+  "offlineReadOnly": "Offline · showing data from {time}",
+  "@offlineReadOnly": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stockoutRate": "Stockout rate",
+  "wasteCost": "Waste cost",
+  "lostSales": "Est. lost sales",
+  "last28Days": "Last 28 days",
+  "createDraft": "Create PO draft",
+  "reviewDraft": "Review draft PO-{id}",
+  "@reviewDraft": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "branchEmpty": "No exceptions in {branch}.",
+  "@branchEmpty": {
+    "placeholders": {
+      "branch": {
+        "type": "String"
+      }
+    }
+  },
+  "needsConnection": "Connect to create or decide on orders.",
+  "draftCreated": "Draft PO-{id} created",
+  "@draftCreated": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingToOrder": "Nothing to order: current stock covers expected demand.",
+  "orderQty": "Order {qty} {unit}",
+  "@orderQty": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "likelyNeed": "likely need {low}–{high} over {days} days",
+  "@likelyNeed": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "costLine": "Est. stockout risk {stockout} · waste risk {waste}",
+  "@costLine": {
+    "placeholders": {
+      "stockout": {
+        "type": "String"
+      },
+      "waste": {
+        "type": "String"
+      }
+    }
+  },
+  "chartSummary": "Next {days} days: about {p50} expected, likely between {p10} and {p90}. Current stock of {onHand} lasts about {cover} days.",
+  "@chartSummary": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "p50": {
+        "type": "String"
+      },
+      "p10": {
+        "type": "String"
+      },
+      "p90": {
+        "type": "String"
+      },
+      "onHand": {
+        "type": "String"
+      },
+      "cover": {
+        "type": "String"
+      }
+    }
+  },
+  "viewDaily": "Daily demand",
+  "viewCover": "Stock cover",
+  "showAsList": "Show as list",
+  "showChart": "Show chart",
+  "legendActual": "Actual sales",
+  "legendSoldOut": "Sold out — true demand was higher",
+  "legendP50": "Expected (p50)",
+  "legendRange": "Likely range (p10–p90)",
+  "today": "Today",
+  "onHandLine": "On hand {qty}",
+  "@onHandLine": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "cumulativeDemand": "Cumulative demand",
+  "whyThisNumber": "Why this number?",
+  "howCalculated": "How it's calculated",
+  "howCalculatedBody": "The model forecasts daily demand quantiles. A calibration step, fitted on recent weeks the model never trained on, adjusts the range so the p90 is exceeded about 1 day in 10. The order covers demand from delivery day for the chosen horizon at the chosen service level, minus stock on hand and on order. For perishables it is capped at what can sell before expiry.",
+  "coverageFootnote": "Range = calibrated p10–p90. Backtest p90 coverage: {coverage} (simulated data).",
+  "@coverageFootnote": {
+    "placeholders": {
+      "coverage": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageUnavailable": "Backtest coverage is not available yet.",
+  "noOrderNeeded": "No order needed. Current stock covers expected demand.",
+  "forecastsNotReady": "Forecasts aren't ready yet.",
+  "wasteCapApplied": "Shelf-life cap applied",
+  "recommendedOrder": "Recommended order",
+  "date": "Date",
+  "ordersDrafts": "Drafts ({count})",
+  "@ordersDrafts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersDecided": "Decided",
+  "ordersEmpty": "No drafts to review.",
+  "ordersDecidedEmpty": "No decided orders yet.",
+  "poTitle": "PO-{id}",
+  "@poTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "poItems": "{count, plural, =1{1 item} other{{count} items}}",
+  "@poItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "poValue": "Recommended {value}",
+  "@poValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "poHeader": "{branch} · {days}-day cover · {level} service level",
+  "@poHeader": {
+    "placeholders": {
+      "branch": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "createdBy": "Created by {user} · {time}",
+  "@createdBy": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "decidedBy": "Decided by {user} · {time}",
+  "@decidedBy": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "changedFrom": "Changed from {qty}",
+  "@changedFrom": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "likelyRange": "likely {low}–{high}",
+  "@likelyRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "approveOrder": "Approve order",
+  "rejectOrder": "Reject order",
+  "reject": "Reject",
+  "saveChanges": "Save changes ({count})",
+  "@saveChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discard": "Discard",
+  "decisionsOffline": "Connect to decide on orders. Decisions aren't queued offline, so two managers can't approve the same order twice.",
+  "alreadyDecided": "This order was already decided.",
+  "approvedSnack": "Order approved",
+  "rejectedSnack": "Order rejected",
+  "modifiedSnack": "Changes saved and order approved",
+  "decisionReason": "Reason: {reason}",
+  "@decisionReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonTitleModify": "Why are you changing this order?",
+  "reasonTitleReject": "Why are you rejecting this order?",
+  "chipPromotion": "Planned promotion",
+  "chipSupplier": "Supplier shortage",
+  "chipEvent": "Branch event or closure",
+  "chipStorage": "Storage limit",
+  "chipForecast": "Forecast looks wrong",
+  "reasonField": "Reason (required)",
+  "reasonRequired": "Add a reason so the team knows why this changed.",
+  "reasonTooLong": "Keep the reason under 500 characters.",
+  "auditNote": "This reason is saved to the audit log with your name.",
+  "accuracyIntro": "How often the real demand stayed under our p90 'safe' number in past tests. Target: 90 %.",
+  "coverageTitle": "p90 coverage by method",
+  "target90": "Target 90 %",
+  "metricsTable": "Metrics by method",
+  "metricModel": "Method",
+  "backtestDesign": "Backtest design",
+  "evaluatedOnSimulated": "Evaluated on simulated data for a fictional chain.",
+  "whyCalibration": "Why calibration matters",
+  "whyCalibrationBody": "An uncalibrated range can look reasonable yet be exceeded far more often than promised. Conformal calibration measures the model's real errors on recent weeks it never trained on and shifts the range until the p90 holds about 9 days in 10.",
+  "metricsUnavailable": "Model metrics aren't available yet. Run forecasting.py to generate them.",
+  "generatedAt": "Generated {time}",
+  "@generatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "errorGeneric": "Something went wrong. Try again.",
+  "errorNetwork": "Can't reach the server. Check your connection and try again.",
+  "errorSessionExpired": "Your session ended. Sign in again.",
+  "units": "{qty} {unit}",
+  "@units": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "branchAndSku": "{branch} · {sku}",
+  "@branchAndSku": {
+    "placeholders": {
+      "branch": {
+        "type": "String"
+      },
+      "sku": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryBakery": "Bakery",
+  "@categoryBakery": {
+    "description": "UI text: categoryBakery"
+  },
+  "categoryBeverages": "Beverages",
+  "@categoryBeverages": {
+    "description": "UI text: categoryBeverages"
+  },
+  "categoryChilledDairy": "Chilled & dairy",
+  "@categoryChilledDairy": {
+    "description": "UI text: categoryChilledDairy"
+  },
+  "categoryHousehold": "Household",
+  "@categoryHousehold": {
+    "description": "UI text: categoryHousehold"
+  },
+  "categoryPantry": "Pantry",
+  "@categoryPantry": {
+    "description": "UI text: categoryPantry"
+  },
+  "categoryReadyMeals": "Ready meals",
+  "@categoryReadyMeals": {
+    "description": "UI text: categoryReadyMeals"
+  },
+  "categorySnacks": "Snacks",
+  "@categorySnacks": {
+    "description": "UI text: categorySnacks"
+  },
+  "tomorrow": "Tomorrow",
+  "@tomorrow": {
+    "description": "UI text: tomorrow"
+  },
+  "expiryEmpty": "Nothing expires in the next 48 hours.",
+  "@expiryEmpty": {
+    "description": "UI text: expiryEmpty"
+  },
+  "undoTooLate": "Already sent. Count the item again to correct it.",
+  "@undoTooLate": {
+    "description": "UI text: undoTooLate"
+  },
+  "statusResolved": "Resolved",
+  "@statusResolved": {
+    "description": "UI text: statusResolved"
+  },
+  "retryNow": "Retry now",
+  "@retryNow": {
+    "description": "UI text: retryNow"
+  },
+  "simulateOffline": "Simulate offline",
+  "@simulateOffline": {
+    "description": "UI text: simulateOffline"
+  },
+  "simulateOfflineHelp": "Blocks every request so you can test the outbox and saved data.",
+  "@simulateOfflineHelp": {
+    "description": "UI text: simulateOfflineHelp"
+  },
+  "usabilityTitle": "Usability research",
+  "@usabilityTitle": {
+    "description": "UI text: usabilityTitle"
+  },
+  "sourceLabel": "Source",
+  "@sourceLabel": {
+    "description": "UI text: sourceLabel"
+  },
+  "runsOut": "Runs out ~{day}",
+  "@runsOut": {
+    "description": "UI text: runsOut",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "onHandPlusOrder": "On hand + on order {qty}",
+  "@onHandPlusOrder": {
+    "description": "UI text: onHandPlusOrder",
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "coverBandNote": "Band = summed daily p10/p90, wider than the order range above. It shows timing only.",
+  "@coverBandNote": {
+    "description": "UI text: coverBandNote"
+  },
+  "approvedQtyLine": "Approved {approved} · recommended {recommended}",
+  "@approvedQtyLine": {
+    "description": "UI text: approvedQtyLine",
+    "placeholders": {
+      "approved": {
+        "type": "String"
+      },
+      "recommended": {
+        "type": "String"
+      }
+    }
+  },
+  "methodSeasonalNaive": "Seasonal naive",
+  "@methodSeasonalNaive": {
+    "description": "UI text: methodSeasonalNaive"
+  },
+  "methodAutoEts": "AutoETS",
+  "@methodAutoEts": {
+    "description": "UI text: methodAutoEts"
+  },
+  "methodLgbmRaw": "LightGBM (uncalibrated)",
+  "@methodLgbmRaw": {
+    "description": "UI text: methodLgbmRaw"
+  },
+  "methodLgbmBuffer": "LightGBM + error buffer",
+  "@methodLgbmBuffer": {
+    "description": "UI text: methodLgbmBuffer"
+  },
+  "methodLgbmConformal": "LightGBM + conformal",
+  "@methodLgbmConformal": {
+    "description": "UI text: methodLgbmConformal"
+  },
+  "metricMase": "MASE",
+  "@metricMase": {
+    "description": "UI text: metricMase"
+  },
+  "metricWape": "WAPE",
+  "@metricWape": {
+    "description": "UI text: metricWape"
+  },
+  "metricPinball": "Pinball p90",
+  "@metricPinball": {
+    "description": "UI text: metricPinball"
+  },
+  "metricCoverage": "p90 coverage",
+  "@metricCoverage": {
+    "description": "UI text: metricCoverage"
+  },
+  "metricInterval": "p10–p90 coverage",
+  "@metricInterval": {
+    "description": "UI text: metricInterval"
+  },
+  "metricCost": "Simulated cost",
+  "@metricCost": {
+    "description": "UI text: metricCost"
+  }
+}
