@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -23,6 +24,16 @@ _ui_spec = importlib.util.spec_from_file_location("parline_dashboard_ui", DASHBO
 assert _ui_spec is not None and _ui_spec.loader is not None
 dashboard_ui = importlib.util.module_from_spec(_ui_spec)
 _ui_spec.loader.exec_module(dashboard_ui)
+
+
+@pytest.fixture(autouse=True)
+def restore_main_module():
+    """AppTest runs dashboard/app.py as a new ``__main__`` module and leaves it in sys.modules.
+    A later ``spawn`` worker (the AutoETS pool in test_forecasting.py) would then re-run the
+    dashboard script on start-up and die, so each test hands the original module back."""
+    main = sys.modules["__main__"]
+    yield
+    sys.modules["__main__"] = main
 
 
 def html_bodies(app: AppTest) -> list[str]:
